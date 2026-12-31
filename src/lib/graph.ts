@@ -599,6 +599,19 @@ export function validate(
           message: `${r.id}: release_schedule is "stated-rule" but states no rule`,
         })
       }
+      if (sched.repeats) {
+        const { every, weekday } = sched.repeats
+        const shapeOk =
+          every === 'week'
+            ? Number.isInteger(weekday) && weekday! >= 1 && weekday! <= 7
+            : (every === 'day' || every === 'business-day') && weekday === undefined
+        if (!shapeOk || sched.kind !== 'stated-rule') {
+          issues.push({
+            severity: 'error',
+            message: `${r.id}: release_schedule.repeats needs a "stated-rule" schedule and either "day", "business-day", or "week" with a weekday 1-7`,
+          })
+        }
+      }
       if (
         sched.kind === 'published-calendar' &&
         !sched.source_url &&

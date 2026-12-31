@@ -204,6 +204,12 @@ export interface ScheduledRelease {
   evidence_url?: string
 }
 
+/** `weekday` is 1 (Monday) to 7 (Sunday), and is set for `week` only. */
+export interface ScheduleRepeat {
+  every: 'day' | 'business-day' | 'week'
+  weekday?: number
+}
+
 /**
  * When a report is next expected, and how sharply that is known.
  *
@@ -227,6 +233,14 @@ export interface ReleaseSchedule {
    * is what makes the generated dates auditable rather than merely confident.
    */
   rule?: string
+  /**
+   * For daily and weekly series only: the rhythm the stated rule sets, so the
+   * calendar can roll forward past the last entry instead of going stale the
+   * day after somebody types a date. Structured by hand from `rule`, never
+   * parsed out of it. Rolled dates are always `implied` (holidays are not
+   * removed), and only `stated-rule` may carry one; the validator enforces it.
+   */
+  repeats?: ScheduleRepeat
   /** The release calendar or statement these dates come from. */
   source_url?: string
   /** Free text where the structure still loses something. */

@@ -42,7 +42,11 @@ export function loadCorpusData(): Promise<AssembledCorpus> {
     // from the domain root. The WordPress deploy lives under
     // /wp-content/themes/.../assets/report-graph/, where it 404s. BASE_URL is
     // whatever --base was built with ('/' in dev), so this is correct in both.
-    cached = fetch(import.meta.env.BASE_URL + 'corpus-data.json')
+    //
+    // `no-cache` still uses the browser's saved copy, but asks the server
+    // whether it has changed first. The filename never changes, so without
+    // this a returning visitor got new code with old data (2026-12-29).
+    cached = fetch(import.meta.env.BASE_URL + 'corpus-data.json', { cache: 'no-cache' })
       .then((res) => {
         if (!res.ok) {
           throw new Error(`corpus-data.json: HTTP ${res.status} ${res.statusText}`)

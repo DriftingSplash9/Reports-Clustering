@@ -16,8 +16,8 @@ Three rules that bind immediately:
 
 1. **Never run git here — not even read-only `git status`.** It leaves a
    `.git/index.lock` that blocks Thomas's own commits in GitHub Desktop, and
-   an agent cannot delete it. Never state git state in any document, and never
-   tell Thomas to commit — that is his own routine.
+   an agent cannot delete it. Never state git state in any document. Do tell
+   Thomas when you changed files, so he can commit and push (his ask, 2026-12-29).
 2. **No document, no edge.** If nothing published says a dependency exists it
    does not go in the graph; unverifiable leads go to `_dropped` with a reason.
 3. **Nothing is deleted.** `mv` into `_to_delete/` and say so.

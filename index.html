@@ -21,6 +21,23 @@
   </head>
   <body>
     <div id="root"></div>
+    <!-- Without WebGL the renderer throws and React clears #root, leaving a
+         blank page. This sits outside #root so the message survives that. -->
+    <div
+      id="no-webgl"
+      role="alert"
+      hidden
+      style="position: fixed; top: 40%; left: 0; right: 0; z-index: 9999; padding: 0 24px; text-align: center; line-height: 1.6"
+    >
+      This graph needs 3D graphics (WebGL), which this browser has turned off or doesn't support.<br />
+      Try another browser, or turn on hardware acceleration in this one's settings.
+    </div>
+    <script>
+      if (!document.createElement('canvas').getContext('webgl2')) {
+        document.getElementById('root').hidden = true
+        document.getElementById('no-webgl').hidden = false
+      }
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

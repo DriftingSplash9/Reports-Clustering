@@ -52,6 +52,7 @@ every change in that lane.
 | **working from a claude.ai cloud container** | `Claude outputs/cloud-2026-10-24/session-log-2026-10-24.md`, Environment: the session-only `curl` wrapper that keeps TLS verification on (the grader retries with `-k`, `grade-evidence.ts:1746`), and which hosts answered that container on that day |
 | fetching / capturing / extracting anything else | `notes/techniques-2026-09-04.md` — recipes and host workarounds. **Every host reading in it is a claim about one machine on one day.** |
 | **anything in the renderer** | `PLAYBOOK-RENDER.md` §3–§4 first; then the round memory for your bit — `node_instancing_2026-09-05` / `link_batching_2026-09-05` (draw path), `layout_levers_and_hbs_2026-09-05` + `settle_time_tick_burst_2026-09-05` (forces), `fit_percentile_and_tier1_2026-09-06` (camera). Instruments: `scripts/measure-forces.ts`, `scripts/renderer/` |
+| **the Tuesday release check**, the release log, or a report's next date | `playbook/release-checks.md`; the log is `release-log/log.csv` |
 | corpus scope or direction | `REPORTS.md` from "🛑 Agent: read this"; memory `regroup_rulings_2026-09-05` |
 | the current programme's design | `notes/Midvamp - Revamp.md` |
 | anything IMF | `notes/imf-dsbb-2026-09-06.md`, `notes/imf-elibrary-2026-09-06.md` (its second addendum corrects the first) |
@@ -101,7 +102,30 @@ prints. NODE URLS **1,015 bare / 453 zero-edge, 96 index-page, 23 with no url** 
 classifiers and `cn-labour-force-survey`). Url collisions **86 groups / 224 nodes** (`scripts/measure-url-collisions.ts`).
 KIND **2,758 publication · 155 standard · 808 instrument** (`validate`'s KIND block). Recount from the tools, never carry a figure.
 
-**Latest: the naming fixes, 2026-10-25** (Thomas: *"go with your recommendations"*, on the alias and title-run
+**Latest: the release log and the Tuesday check, 2026-12-29** (Thomas: *"lets start a log of all reports and their
+periods"*). `release-log/log.csv` lists every report with its period and next check; missing releases go to
+`release-log/parking-lot.csv`. A scheduled task runs weekly, publishes and emails him; the routine is `playbook/release-checks.md`.
+The calendar now rolls 14 daily and weekly series forward from `release_schedule.repeats`. **2,218 recurring reports have no
+upcoming date**; the monthly sweep takes 30 at a time. 132/132 logic tests, `validate` exits 0; counts and grades did not move.
+
+**Before it: 2027 release dates, and Algeria made ongoing, 2026-12-29** (Thomas: *"go ahead"*). 374 dated entries added to
+49 release schedules, each read on the publisher's own calendar (`evidence_url` on the entry where it differs from
+`source_url`). `statcan-cimt` corrected from 2027-01-06 to 01-07. `imf-dza-art4-2025` keeps its id but is now titled
+"IMF Article IV Consultation — Algeria" and points at the 2026 report; its quoted findings are still the 2025 edition's.
+Edges, grades and counts did not move; `validate` exits 0. **Open:** 174 of the 467 dated schedules still have no date after
+2026-12-29 (was 216). No 2027 date found or page not readable: Stats SA GDP, ABS, CSO Ireland, Estonia, Slovenia, Malta,
+Greece, Denmark, Rwanda, Tunisia, Cyprus, DNB balance of payments. Not tried: ONS, NBB, KSH, Lithuania, Romania, Serbia,
+Portugal, Montenegro, Turkey. The daily and weekly series now roll forward by rule (above).
+
+**Before it: seven node urls moved to their latest edition, 2026-12-29** (Thomas: *"yes"*, after asking what renewed since
+August): `ei-actuarial-report-premium-rate`, `it-istat-national-accounts`, `nz-treasury-fsgnz`, `nz-statsnz-gfs`,
+`hhs-fmap-notice`, `eca-annual-work-programme`, `br-fpm-dn-tcu`. Each was read on its publisher's own site in Thomas's
+Chrome; old urls are in `_url_original`. **Edges untouched:** quotes stay cited to the edition they were read from. Counts and grades did not
+move; `validate` exits 0. The list behind it, 248 reports due Aug 1 to Dec 29 with 23 checked:
+`Claude outputs/reports-renewed-2026-08-to-12.xlsx`. **Open:** `calgary-budget` needs its
+2027-2030 url once published in early 2027.
+
+**Before it: the naming fixes, 2026-10-25** (Thomas: *"go with your recommendations"*, on the alias and title-run
 questions). **Aliases:** `gb-voa-rating-lists` lost `non-domestic rating list` (the VOA's family name for both its lists;
 "rating list" matched any list); `cpa` took "Classification of Products by Activity" and `cmhc-rental-market-survey`
 "Rental Market Survey", each in print and noted on the node. **Code:** `namesTarget` gained a punctuation-flattened pass,
@@ -306,5 +330,5 @@ if NNN is divisible by 5** (Thomas, 2026-09-10: the slow layer used to be swept 
 routine is retired), and refresh §1's read-cost table. **No round narrative goes to project memory** — the
 archive is the record (Thomas, 2026-09-15).
 
-**Never run git, never state git status, never tell Thomas to commit** — that is `PLAYBOOK.md`
+**Never run git, never state git status; do tell Thomas when files changed so he can commit** — that is `PLAYBOOK.md`
 rule 1 and it binds every task, not just this one.

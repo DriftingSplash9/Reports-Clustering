@@ -111,6 +111,16 @@ ok(horizonWindow('week', '2026-08-12').to === '2026-08-19', 'horizonWindow: a we
   ok(nextRelease(r, '2026-08-12')?.from === '2026-09-01', 'nextRelease: first entry not yet finished wins')
 }
 
+{
+  const mk = (repeats: { every: 'day' | 'business-day' | 'week'; weekday?: number }): Report => ({ id: 'x', title: 'x', publisher: 'p', country: 'CA', jurisdiction_level: 'federal', region: 'r', description: '', releases_per_year: 250, last_updated: null, url: '', domains: [], kind: 'publication', release_schedule: { kind: 'stated-rule', rule: 't', repeats, entries: [{ from: '2026-08-11', to: '2026-08-11', precision: 'day' }] } })
+  // 2027-01-01 is a Friday.
+  ok(nextRelease(mk({ every: 'business-day' }), '2027-01-02')?.from === '2027-01-04', 'repeats: a business-day series skips the weekend')
+  ok(nextRelease(mk({ every: 'week', weekday: 3 }), '2027-01-01')?.from === '2027-01-06', 'repeats: a weekly series lands on its weekday')
+  ok(nextRelease(mk({ every: 'day' }), '2026-08-11')?.evidence === undefined, 'repeats: a written entry still wins over a rolled one')
+  const rolled = calendarEvents([mk({ every: 'business-day' })], [], { from: '2027-01-01', to: '2028-01-01' }).events
+  ok(rolled.length === 5 && rolled.every((e) => e.evidence === 'implied'), 'repeats: a year window shows one week of a daily series, all implied')
+}
+
 // --------------------------------------------------------------- hierarchy --
 ok(tierOf('international') === 1 && tierOf('federal') === 2 && tierOf('provincial') === 3 && tierOf('municipal') === 4, 'tierOf: the four rungs')
 ok(toggleDrilldown(1, orbId('CA')) === 2 && toggleDrilldown(TIER_COUNT, orbId('CA')) === TIER_COUNT, 'toggleDrilldown: a family orb opens a tier, caps at the deepest')

@@ -27,6 +27,7 @@ import type {
   EvidenceKind,
   Report,
   SchedulePrecision,
+  ScheduleRepeat,
 } from './types'
 
 /** `YYYY-MM-DD` that is also a date that exists. February 31st passes a regex. */
@@ -51,6 +52,21 @@ function addDaysIso(iso: string, days: number): string {
   const [y, m, d] = iso.split('-').map(Number)
   const t = new Date(Date.UTC(y, m - 1, d + days))
   return t.toISOString().slice(0, 10)
+}
+
+/**
+ * Dates a daily or weekly rule lands on, both ends inclusive. Holidays are not
+ * removed, which is why every caller marks these `implied`.
+ */
+export function repeatDates(rep: ScheduleRepeat, from: string, to: string): string[] {
+  const out: string[] = []
+  for (let at = from; at <= to; at = addDaysIso(at, 1)) {
+    const weekday = new Date(`${at}T00:00:00Z`).getUTCDay() || 7
+    if (rep.every === 'business-day' && weekday > 5) continue
+    if (rep.every === 'week' && weekday !== rep.weekday) continue
+    out.push(at)
+  }
+  return out
 }
 
 function addMonthsIso(iso: string, months: number): string {
@@ -257,6 +273,28 @@ export function calendarEvents(
         sourceUrl: e.evidence_url ?? s.source_url,
       })
     }
+    // Past the last written entry, a daily or weekly series rolls forward on
+    // its stated rule. Only the first seven days of the window: a year of a
+    // daily rate is 250 rows saying one thing.
+    if (s.repeats) {
+      const lastWritten = s.entries.at(-1)?.to
+      const start =
+        lastWritten && lastWritten >= window.from ? addDaysIso(lastWritten, 1) : window.from
+      const weekEnd = addDaysIso(window.from, 6)
+      for (const at of repeatDates(s.repeats, start, weekEnd < window.to ? weekEnd : window.to)) {
+        events.push({
+          kind: 'release',
+          from: at,
+          to: at,
+          precision: 'day',
+          evidence: 'implied',
+          reportId: r.id,
+          band: cadenceBand(r.releases_per_year),
+          detail: "By the publisher's stated rule; holidays not removed",
+          sourceUrl: s.source_url,
+        })
+      }
+    }
   }
 
   for (const d of dependencies) {
@@ -398,9 +436,12 @@ export function nextRelease(
   // Entries are date-ordered by validator rule, so the first one that has not
   // finished is the next one.
   const next = s.entries.find((e) => e.to >= from)
-  return next
-    ? { from: next.from, to: next.to, precision: next.precision, evidence: next.evidence }
-    : null
+  if (next) {
+    return { from: next.from, to: next.to, precision: next.precision, evidence: next.evidence }
+  }
+  if (!s.repeats) return null
+  const at = repeatDates(s.repeats, from, addDaysIso(from, 7))[0]
+  return at ? { from: at, to: at, precision: 'day', evidence: 'implied' } : null
 }
 
 /**

@@ -98,14 +98,13 @@ and mean it.
 command leaves a `.git/index.lock` that blocks Thomas's own commits in
 GitHub Desktop until he clears it by hand, and an agent cannot delete it
 (rule 6). Never state git status in any doc; ask Thomas or read a
-screenshot, and delete any git-status claim you find. **And never tell Thomas to
-commit** (Thomas, 2026-09-06: "you need to stop reminding me to
-commit"). No "uncommitted since ..." inventory in `HANDOFF.md`, no
-"then commit" todo item, no closing line about committing. Committing
-is his routine and he does not need it tracked for him; a list of
-changed files is also a git-status claim in disguise, which rule 1
-already forbids. Say what changed on disk if a round needs it stated;
-stop there.
+screenshot, and delete any git-status claim you find. **Do tell Thomas
+when to commit** (Thomas, 2026-12-29: "If I need to push and commit or
+merge I need told again", which replaces his 2026-09-06 ruling). One
+line at the end of any session that wrote files here, with the GitHub
+Desktop steps: Commit to main, then Push origin. Say what you wrote, not
+what is uncommitted: you cannot see that. Still no "uncommitted
+since ..." inventory in `HANDOFF.md`.
 
 **2. No document, no edge.** If nothing published says the dependency
 exists, it doesn't go in the graph.

@@ -26,7 +26,10 @@
         ],
         "rule": "Published every business day between 9:00 and 11:00 ET.",
         "source_url": "https://www.bankofcanada.ca/rates/interest-rates/corra/",
-        "note": "CORRA is a daily benchmark rate published every business day (excluding weekends and statutory holidays), not a periodic report with a fixed number of yearly editions in the usual sense. The releases_per_year value of 250 is roughly consistent with the number of Canadian business days in a year (about 252 minus a few statutory holidays), so it appears reasonable and was not corrected."
+        "note": "CORRA is a daily benchmark rate published every business day (excluding weekends and statutory holidays), not a periodic report with a fixed number of yearly editions in the usual sense. The releases_per_year value of 250 is roughly consistent with the number of Canadian business days in a year (about 252 minus a few statutory holidays), so it appears reasonable and was not corrected.",
+        "repeats": {
+          "every": "business-day"
+        }
       },
       "last_updated": null,
       "url": "https://www.bankofcanada.ca/rates/interest-rates/corra/",
@@ -60,7 +63,10 @@
         ],
         "rule": "Term CORRA is published same-day (T+0) at 1:00 PM ET on each Canadian business day, calculated using transactions, executable bids and offers in the central limit order book (CLOB) of CORRA Futures contracts traded on the Montréal Exchange.",
         "source_url": "https://www.tmxinfoservices.com/benchmarks-and-indices/candeal-tmx-term-corra",
-        "note": "Published every Canadian business day (not weekends/holidays) at 13:00 ET; no dated publication calendar is posted since it recurs daily. Next entry given is the next Canadian business day after 2026-08-11."
+        "note": "Published every Canadian business day (not weekends/holidays) at 13:00 ET; no dated publication calendar is posted since it recurs daily. Next entry given is the next Canadian business day after 2026-08-11.",
+        "repeats": {
+          "every": "business-day"
+        }
       },
       "last_updated": null,
       "url": "https://www.tmxinfoservices.com/benchmarks-and-indices/candeal-tmx-term-corra",
@@ -169,7 +175,11 @@
         ],
         "rule": "The new benchmark rate for insured mortgages (based on the weekly median 5-year fixed insured mortgage rate from federally-backed mortgage insurance applications, plus a 200 bps buffer) is published by the Bank of Canada every Wednesday, effective the following Monday.",
         "source_url": "https://www.canada.ca/en/department-finance/news/2020/02/a-new-benchmark-rate-for-insured-mortgages.html",
-        "note": "Confirmed by Department of Finance's Feb 2020 announcement establishing the new benchmark rate methodology and weekly Wednesday publication schedule (effective April 6, 2020, replacing the prior 5-Year Benchmark Posted Rate). Corroborated by Bank of Canada's related posted-interest-rates page, which is also 'Typically published on Wednesdays by 14:30 ET' with the most recent data as of research date (2026-08-11) being from Wednesday 2026-08-05, consistent with a next release on Wednesday 2026-08-12. Could not directly confirm on bankofcanada.ca which exact page hosts the insured-mortgage benchmark rate series itself (searches only surfaced the Department of Finance policy announcement and BoC's general posted-rates page), so no url_correction is made without direct citation."
+        "note": "Confirmed by Department of Finance's Feb 2020 announcement establishing the new benchmark rate methodology and weekly Wednesday publication schedule (effective April 6, 2020, replacing the prior 5-Year Benchmark Posted Rate). Corroborated by Bank of Canada's related posted-interest-rates page, which is also 'Typically published on Wednesdays by 14:30 ET' with the most recent data as of research date (2026-08-11) being from Wednesday 2026-08-05, consistent with a next release on Wednesday 2026-08-12. Could not directly confirm on bankofcanada.ca which exact page hosts the insured-mortgage benchmark rate series itself (searches only surfaced the Department of Finance policy announcement and BoC's general posted-rates page), so no url_correction is made without direct citation.",
+        "repeats": {
+          "every": "week",
+          "weekday": 3
+        }
       },
       "last_updated": null,
       "url": "https://www.bankofcanada.ca/rates/interest-rates/canadian-interest-rates/",
@@ -202,7 +212,11 @@
           }
         ],
         "source_url": "https://www.bankofcanada.ca/rates/banking-and-financial-statistics/posted-interest-rates-offered-by-chartered-banks/",
-        "note": "The Bank of Canada page states the data is typically published weekly on Wednesdays by 14:30 ET; the most recent observation at time of check was dated 2026-08-05 (a Wednesday). The 2026-08-12 date is the next expected weekly Wednesday update, computed from that stated cadence, not read off a dated calendar. This matches the corpus's existing releases_per_year=52."
+        "note": "The Bank of Canada page states the data is typically published weekly on Wednesdays by 14:30 ET; the most recent observation at time of check was dated 2026-08-05 (a Wednesday). The 2026-08-12 date is the next expected weekly Wednesday update, computed from that stated cadence, not read off a dated calendar. This matches the corpus's existing releases_per_year=52.",
+        "repeats": {
+          "every": "week",
+          "weekday": 3
+        }
       },
       "last_updated": null,
       "url": "https://www.bankofcanada.ca/rates/banking-and-financial-statistics/posted-interest-rates-offered-by-chartered-banks/",
