@@ -102,7 +102,14 @@ prints. NODE URLS **1,015 bare / 453 zero-edge, 96 index-page, 23 with no url** 
 classifiers and `cn-labour-force-survey`). Url collisions **86 groups / 224 nodes** (`scripts/measure-url-collisions.ts`).
 KIND **2,758 publication · 155 standard · 808 instrument** (`validate`'s KIND block). Recount from the tools, never carry a figure.
 
-**Latest: the release log and the Tuesday check, 2026-12-29** (Thomas: *"lets start a log of all reports and their
+**Latest: the September catch-up and a Thursday run, 2027-01-01** (Thomas: *"i need to look from september"*). The release log's
+baseline moved from 2026-12-28 to 2026-08-31, which put 211 reports on the list: 165 confirmed out (14 got a new url, old ones in
+`_url_original`), 23 still due, 18 parked, 5 skipped on his ruling (Libya Article IV, and four filing deadlines). Retitled on
+his yes: `au-brisbane-financial-statements` (year dropped) and `uscensus-government-units-survey` (survey discontinued, now Government
+Organization Tables). Edges, grades and counts did not move; `validate` exits 0. A second weekly run, Thursdays, picks up what
+Tuesday does not reach (`playbook/release-checks.md`). **Open:** 2,177 recurring reports have no upcoming date, so no check sees them.
+
+**Before it: the release log and the Tuesday check, 2026-12-29** (Thomas: *"lets start a log of all reports and their
 periods"*). `release-log/log.csv` lists every report with its period and next check; missing releases go to
 `release-log/parking-lot.csv`. A scheduled task runs weekly, publishes and emails him; the routine is `playbook/release-checks.md`.
 The calendar now rolls 14 daily and weekly series forward from `release_schedule.repeats`. **2,218 recurring reports have no

@@ -15,6 +15,18 @@ publishing included (*"i want you to automatically publish updates please"*).
 After 4 tries it rests until its next period comes due. The email lists it for Thomas's decision when it rests, and when
 it misses two periods running. His answers: `npm run releases -- skip <id> <reason>`, or fix its date or link.
 
+## The Thursday run
+
+Added 2027-01-01 on Thomas's yes. An unattended run is capped at 100 web lookups, so a second task runs every Thursday at
+about 3am with its own 100. It follows this same routine with these differences:
+
+- It uses **that week's Tuesday date** everywhere (`list`, `record`, `apply`).
+- It works only what Tuesday did not reach: items marked `due`, then `sweep` while lookups remain. It **never works
+  `parked` items**: a second try in one week would use up their 4 tries twice as fast. Leave them out of the results file.
+- If nothing is `due` or `sweep`, it changes nothing and sends no email.
+- If the Tuesday run has not finished (`history.csv` has no row for that Tuesday and the list is not empty), it does the
+  Tuesday run in full, parked items included.
+
 ## Files, all in `release-log/`
 
 `log.csv` every report, its period, next check · `parking-lot.csv` what is missing · `history.csv` every check made ·
